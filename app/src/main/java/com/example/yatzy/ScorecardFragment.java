@@ -1,6 +1,6 @@
 package com.example.yatzy;
 
-import android.content.Context;
+// Imports för Fragment - behövs för att skapa fragment
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,93 +8,91 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
 
+// Fragment-relaterade imports från AndroidX
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+// Imports för data-hantering
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
 public class ScorecardFragment extends Fragment {
 
-    private Button[][] scoreButtons = new Button[13][2]; // 13 categories, 2 players
-    private TextView upperTotalP1, upperTotalP2;
-    private TextView grandTotalP1, grandTotalP2;
+    // Alla poängknappar [13 kategorier][2 spelare]
+    private Button[][] scoreButtons = new Button[13][2];
+    private TextView totalP1, totalP2;
 
+    // Speldata från MainActivity
     private int[] diceValues;
-    private boolean hasRolled;
     private int currentPlayer;
     private int[] player1Scores;
     private int[] player2Scores;
     private boolean[] player1Used;
     private boolean[] player2Used;
 
-    private String[] categoryNames = {
-            "Ones", "Twos", "Threes", "Fours", "Fives", "Sixes",
-            "3 of Kind", "4 of Kind", "Full House", "Sm Straight",
-            "Lg Straight", "YATZY", "Chance"
-    };
-
-    private OnScoreSelectedListener listener;
-
-    public interface OnScoreSelectedListener {
-        void onScoreSelected(int category);
-    }
-
-    @Override
-    public void onAttach(@NonNull Context context) {
-        super.onAttach(context);
-        if (context instanceof OnScoreSelectedListener) {
-            listener = (OnScoreSelectedListener) context;
-        }
-    }
-
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_scorecard, container, false);
 
-        // Initialize row views
-        int[] rowIds = {
-                R.id.row_ones, R.id.row_twos, R.id.row_threes, R.id.row_fours,
-                R.id.row_fives, R.id.row_sixes, R.id.row_three_kind, R.id.row_four_kind,
-                R.id.row_full_house, R.id.row_small_straight, R.id.row_large_straight,
-                R.id.row_yatzy, R.id.row_chance
-        };
+        // Hitta alla knappar för Player 1
+        scoreButtons[0][0] = view.findViewById(R.id.btn_ones_p1);
+        scoreButtons[1][0] = view.findViewById(R.id.btn_twos_p1);
+        scoreButtons[2][0] = view.findViewById(R.id.btn_threes_p1);
+        scoreButtons[3][0] = view.findViewById(R.id.btn_fours_p1);
+        scoreButtons[4][0] = view.findViewById(R.id.btn_fives_p1);
+        scoreButtons[5][0] = view.findViewById(R.id.btn_sixes_p1);
+        scoreButtons[6][0] = view.findViewById(R.id.btn_three_p1);
+        scoreButtons[7][0] = view.findViewById(R.id.btn_four_p1);
+        scoreButtons[8][0] = view.findViewById(R.id.btn_house_p1);
+        scoreButtons[9][0] = view.findViewById(R.id.btn_small_p1);
+        scoreButtons[10][0] = view.findViewById(R.id.btn_large_p1);
+        scoreButtons[11][0] = view.findViewById(R.id.btn_yatzy_p1);
+        scoreButtons[12][0] = view.findViewById(R.id.btn_chance_p1);
 
+        // Hitta alla knappar för Player 2
+        scoreButtons[0][1] = view.findViewById(R.id.btn_ones_p2);
+        scoreButtons[1][1] = view.findViewById(R.id.btn_twos_p2);
+        scoreButtons[2][1] = view.findViewById(R.id.btn_threes_p2);
+        scoreButtons[3][1] = view.findViewById(R.id.btn_fours_p2);
+        scoreButtons[4][1] = view.findViewById(R.id.btn_fives_p2);
+        scoreButtons[5][1] = view.findViewById(R.id.btn_sixes_p2);
+        scoreButtons[6][1] = view.findViewById(R.id.btn_three_p2);
+        scoreButtons[7][1] = view.findViewById(R.id.btn_four_p2);
+        scoreButtons[8][1] = view.findViewById(R.id.btn_house_p2);
+        scoreButtons[9][1] = view.findViewById(R.id.btn_small_p2);
+        scoreButtons[10][1] = view.findViewById(R.id.btn_large_p2);
+        scoreButtons[11][1] = view.findViewById(R.id.btn_yatzy_p2);
+        scoreButtons[12][1] = view.findViewById(R.id.btn_chance_p2);
+
+        // Hitta total textviews
+        totalP1 = view.findViewById(R.id.total_p1);
+        totalP2 = view.findViewById(R.id.total_p2);
+
+        // Lägg till click listeners
         for (int i = 0; i < 13; i++) {
-            View row = view.findViewById(rowIds[i]);
-            TextView categoryName = row.findViewById(R.id.category_name);
-            categoryName.setText(categoryNames[i]);
-
-            scoreButtons[i][0] = row.findViewById(R.id.score_p1);
-            scoreButtons[i][1] = row.findViewById(R.id.score_p2);
-
             final int category = i;
-            scoreButtons[i][0].setOnClickListener(v -> onButtonClick(category, 1));
-            scoreButtons[i][1].setOnClickListener(v -> onButtonClick(category, 2));
+            scoreButtons[i][0].setOnClickListener(v -> {
+                if (getActivity() instanceof MainActivity) {
+                    ((MainActivity) getActivity()).onScoreClick(category, 1);
+                }
+            });
+            scoreButtons[i][1].setOnClickListener(v -> {
+                if (getActivity() instanceof MainActivity) {
+                    ((MainActivity) getActivity()).onScoreClick(category, 2);
+                }
+            });
         }
-
-        upperTotalP1 = view.findViewById(R.id.upper_total_p1);
-        upperTotalP2 = view.findViewById(R.id.upper_total_p2);
-        grandTotalP1 = view.findViewById(R.id.grand_total_p1);
-        grandTotalP2 = view.findViewById(R.id.grand_total_p2);
 
         return view;
     }
 
-    private void onButtonClick(int category, int player) {
-        if (player == currentPlayer && listener != null) {
-            listener.onScoreSelected(category);
-        }
-    }
-
-    public void updateScores(int[] dice, boolean rolled, int player,
-                             int[] p1Scores, int[] p2Scores,
+    // Uppdatera poäng från MainActivity
+    public void updateScores(int[] dice, int player, int[] p1Scores, int[] p2Scores,
                              boolean[] p1Used, boolean[] p2Used) {
         this.diceValues = dice;
-        this.hasRolled = rolled;
         this.currentPlayer = player;
         this.player1Scores = p1Scores;
         this.player2Scores = p2Scores;
@@ -107,48 +105,39 @@ public class ScorecardFragment extends Fragment {
 
     private void updateButtons() {
         for (int i = 0; i < 13; i++) {
-            // Player 1 button
+            // Player 1 knappar
             if (player1Used[i]) {
                 scoreButtons[i][0].setText(String.valueOf(player1Scores[i]));
                 scoreButtons[i][0].setEnabled(false);
             } else {
-                int potentialScore = (currentPlayer == 1 && hasRolled) ? calculateScore(i) : 0;
-                scoreButtons[i][0].setText(hasRolled && currentPlayer == 1 ? String.valueOf(potentialScore) : "-");
-                scoreButtons[i][0].setEnabled(currentPlayer == 1 && hasRolled);
+                int score = (currentPlayer == 1 && diceValues != null) ? calculateScore(i) : 0;
+                scoreButtons[i][0].setText(diceValues != null && currentPlayer == 1 ? String.valueOf(score) : "-");
+                scoreButtons[i][0].setEnabled(currentPlayer == 1 && diceValues != null);
             }
 
-            // Player 2 button
+            // Player 2 knappar
             if (player2Used[i]) {
                 scoreButtons[i][1].setText(String.valueOf(player2Scores[i]));
                 scoreButtons[i][1].setEnabled(false);
             } else {
-                int potentialScore = (currentPlayer == 2 && hasRolled) ? calculateScore(i) : 0;
-                scoreButtons[i][1].setText(hasRolled && currentPlayer == 2 ? String.valueOf(potentialScore) : "-");
-                scoreButtons[i][1].setEnabled(currentPlayer == 2 && hasRolled);
+                int score = (currentPlayer == 2 && diceValues != null) ? calculateScore(i) : 0;
+                scoreButtons[i][1].setText(diceValues != null && currentPlayer == 2 ? String.valueOf(score) : "-");
+                scoreButtons[i][1].setEnabled(currentPlayer == 2 && diceValues != null);
             }
         }
     }
 
     private void updateTotals() {
-        int upperP1 = 0, upperP2 = 0;
-        int grandP1 = 0, grandP2 = 0;
-
-        for (int i = 0; i < 6; i++) {
-            upperP1 += player1Scores[i];
-            upperP2 += player2Scores[i];
-        }
-
+        int total1 = 0, total2 = 0;
         for (int i = 0; i < 13; i++) {
-            grandP1 += player1Scores[i];
-            grandP2 += player2Scores[i];
+            total1 += player1Scores[i];
+            total2 += player2Scores[i];
         }
-
-        upperTotalP1.setText(String.valueOf(upperP1));
-        upperTotalP2.setText(String.valueOf(upperP2));
-        grandTotalP1.setText(String.valueOf(grandP1));
-        grandTotalP2.setText(String.valueOf(grandP2));
+        totalP1.setText(String.valueOf(total1));
+        totalP2.setText(String.valueOf(total2));
     }
 
+    // Räkna poäng för en kategori
     private int calculateScore(int category) {
         if (diceValues == null) return 0;
 

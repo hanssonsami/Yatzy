@@ -13,7 +13,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Player 1's Turn"
+        android:text="Spelare 1s tur"
         android:textSize="24sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
@@ -26,7 +26,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="Rolls: 3"
+        android:text="Kast kvar: 3"
         android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -94,35 +94,35 @@
             android:id="@+id/lock1"
             android:layout_width="61dp"
             android:layout_height="wrap_content"
-            android:text="Lock"
+            android:text="Lås"
             android:textSize="9sp" />
 
         <Switch
             android:id="@+id/lock2"
             android:layout_width="61dp"
             android:layout_height="wrap_content"
-            android:text="Lock"
+            android:text="Lås"
             android:textSize="9sp" />
 
         <Switch
             android:id="@+id/lock3"
             android:layout_width="61dp"
             android:layout_height="wrap_content"
-            android:text="Lock"
+            android:text="Lås"
             android:textSize="9sp" />
 
         <Switch
             android:id="@+id/lock4"
             android:layout_width="61dp"
             android:layout_height="wrap_content"
-            android:text="Lock"
+            android:text="Lås"
             android:textSize="9sp" />
 
         <Switch
             android:id="@+id/lock5"
             android:layout_width="61dp"
             android:layout_height="wrap_content"
-            android:text="Lock"
+            android:text="Lås"
             android:textSize="9sp" />
     </LinearLayout>
 
@@ -132,8 +132,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:onClick="OnButtonClick"
-        android:text="ROLL DICE"
+        android:text="KASTA TÄRNINGAR"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/lock_container" />
@@ -143,14 +142,13 @@
         android:id="@+id/rules_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:onClick="OnRulesClick"
-        android:text="CHEAT SHEET"
+        android:layout_marginTop="8dp"
+        android:text="VISA REGLER"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/roll_button" />
 
-    <!-- Fragment Container for Scorecard -->
+    <!-- Fragment Container -->
     <FrameLayout
         android:id="@+id/fragment_container"
         android:layout_width="0dp"

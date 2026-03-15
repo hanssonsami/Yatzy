@@ -2,8 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp"
-    android:background="#F5F5F5">
+    android:padding="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,7 +12,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="YATZY RULES"
+            android:text="YATZY REGLER"
             android:textSize="24sp"
             android:textStyle="bold"
             android:gravity="center"
@@ -22,23 +21,22 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="UPPER SECTION"
+            android:text="ÖVRE SEKTION"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:paddingTop="8dp"
             android:paddingBottom="8dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="• Ones: Sum of all 1s\n• Twos: Sum of all 2s\n• Threes: Sum of all 3s\n• Fours: Sum of all 4s\n• Fives: Sum of all 5s\n• Sixes: Sum of all 6s"
+            android:text="• Ettor: Summan av alla ettor\n• Tvåor: Summan av alla tvåor\n• Treor: Summan av alla treor\n• Fyror: Summan av alla fyror\n• Femmor: Summan av alla femmor\n• Sexor: Summan av alla sexor"
             android:textSize="14sp"
             android:paddingBottom="16dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="LOWER SECTION"
+            android:text="NEDRE SEKTION"
             android:textSize="18sp"
             android:textStyle="bold"
             android:paddingBottom="8dp" />
@@ -46,56 +44,56 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="• Three of a Kind: At least 3 same dice = sum of ALL dice"
+            android:text="• Tretal: Minst 3 samma = summa av ALLA tärningar"
             android:textSize="14sp"
             android:paddingBottom="4dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="• Four of a Kind: At least 4 same dice = sum of ALL dice"
+            android:text="• Fyrtal: Minst 4 samma = summa av ALLA tärningar"
             android:textSize="14sp"
             android:paddingBottom="4dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="• Full House: 3 of one number + 2 of another = 25 points"
+            android:text="• Kåk: 3 av ett nummer + 2 av ett annat = 25 poäng"
             android:textSize="14sp"
             android:paddingBottom="4dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="• Small Straight: 4 consecutive numbers = 30 points\n  (1-2-3-4 or 2-3-4-5 or 3-4-5-6)"
+            android:text="• Liten stege: 4 i följd = 30 poäng\n  (1-2-3-4 eller 2-3-4-5 eller 3-4-5-6)"
             android:textSize="14sp"
             android:paddingBottom="4dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="• Large Straight: 5 consecutive numbers = 40 points\n  (1-2-3-4-5 or 2-3-4-5-6)"
+            android:text="• Stor stege: 5 i följd = 40 poäng\n  (1-2-3-4-5 eller 2-3-4-5-6)"
             android:textSize="14sp"
             android:paddingBottom="4dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="• YATZY: All 5 dice the same = 50 points"
+            android:text="• YATZY: Alla 5 tärningar samma = 50 poäng"
             android:textSize="14sp"
             android:paddingBottom="4dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="• Chance: Any combination = sum of ALL dice"
+            android:text="• Chans: Vilken kombination som helst = summa av ALLA tärningar"
             android:textSize="14sp"
             android:paddingBottom="16dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="HOW TO PLAY"
+            android:text="HUR MAN SPELAR"
             android:textSize="18sp"
             android:textStyle="bold"
             android:paddingBottom="8dp" />
@@ -103,7 +101,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="1. Roll up to 3 times per turn\n2. Lock dice you want to keep\n3. Click a category button to score\n4. Each category can only be used once\n5. Game ends when all categories are filled\n6. Highest total score wins!"
+            android:text="1. Rulla upp till 3 gånger per tur\n2. Lås tärningar du vill behålla\n3. Klicka på en kategoriknapp för att spara poäng\n4. Varje kategori kan bara användas en gång\n5. Spelet slutar när alla kategorier är ifyllda\n6. Högst totalpoäng vinner!"
             android:textSize="14sp"
             android:paddingBottom="16dp" />
 
@@ -111,8 +109,7 @@
             android:id="@+id/close_rules_button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="CLOSE"
-            android:textSize="16sp" />
+            android:text="STÄNG" />
 
     </LinearLayout>
 </ScrollView>

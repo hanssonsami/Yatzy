@@ -12,13 +12,13 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="SCORECARD"
+            android:text="POÄNGTAVLA"
             android:textSize="18sp"
             android:textStyle="bold"
             android:gravity="center"
             android:paddingBottom="8dp" />
 
-        <!-- Header Row -->
+        <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -30,14 +30,14 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="2"
-                android:text="Category"
+                android:text="Kategori"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="P1"
+                android:text="S1"
                 android:textStyle="bold"
                 android:gravity="center" />
 
@@ -45,93 +45,378 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="P2"
+                android:text="S2"
                 android:textStyle="bold"
                 android:gravity="center" />
         </LinearLayout>
 
-        <!-- Upper Section -->
-        <include layout="@layout/score_row"
-            android:id="@+id/row_ones" />
-        <include layout="@layout/score_row"
-            android:id="@+id/row_twos" />
-        <include layout="@layout/score_row"
-            android:id="@+id/row_threes" />
-        <include layout="@layout/score_row"
-            android:id="@+id/row_fours" />
-        <include layout="@layout/score_row"
-            android:id="@+id/row_fives" />
-        <include layout="@layout/score_row"
-            android:id="@+id/row_sixes" />
-
-        <!-- Upper Total -->
+        <!-- Ettor -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:background="#EEEEEE"
-            android:padding="4dp">
-
+            android:padding="2dp">
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="2"
-                android:text="Upper Total"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/upper_total_p1"
+                android:text="Ettor" />
+            <Button
+                android:id="@+id/btn_ones_p1"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="40dp"
                 android:layout_weight="1"
-                android:text="0"
-                android:gravity="center"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/upper_total_p2"
+                android:text="-"
+                android:textSize="12sp" />
+            <Button
+                android:id="@+id/btn_ones_p2"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="40dp"
                 android:layout_weight="1"
-                android:text="0"
-                android:gravity="center"
-                android:textStyle="bold" />
+                android:text="-"
+                android:textSize="12sp" />
         </LinearLayout>
 
-        <!-- Lower Section -->
-        <include layout="@layout/score_row"
-            android:id="@+id/row_three_kind" />
-        <include layout="@layout/score_row"
-            android:id="@+id/row_four_kind" />
-        <include layout="@layout/score_row"
-            android:id="@+id/row_full_house" />
-        <include layout="@layout/score_row"
-            android:id="@+id/row_small_straight" />
-        <include layout="@layout/score_row"
-            android:id="@+id/row_large_straight" />
-        <include layout="@layout/score_row"
-            android:id="@+id/row_yatzy" />
-        <include layout="@layout/score_row"
-            android:id="@+id/row_chance" />
+        <!-- Tvåor -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="2dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="Tvåor" />
+            <Button
+                android:id="@+id/btn_twos_p1"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+            <Button
+                android:id="@+id/btn_twos_p2"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+        </LinearLayout>
 
-        <!-- Grand Total -->
+        <!-- Treor -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="2dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="Treor" />
+            <Button
+                android:id="@+id/btn_threes_p1"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+            <Button
+                android:id="@+id/btn_threes_p2"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Fyror -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="2dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="Fyror" />
+            <Button
+                android:id="@+id/btn_fours_p1"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+            <Button
+                android:id="@+id/btn_fours_p2"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Femmor -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="2dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="Femmor" />
+            <Button
+                android:id="@+id/btn_fives_p1"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+            <Button
+                android:id="@+id/btn_fives_p2"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Sexor -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="2dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="Sexor" />
+            <Button
+                android:id="@+id/btn_sixes_p1"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+            <Button
+                android:id="@+id/btn_sixes_p2"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Tretal -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="2dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="Tretal" />
+            <Button
+                android:id="@+id/btn_three_p1"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+            <Button
+                android:id="@+id/btn_three_p2"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Fyrtal -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="2dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="Fyrtal" />
+            <Button
+                android:id="@+id/btn_four_p1"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+            <Button
+                android:id="@+id/btn_four_p2"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Kåk -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="2dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="Kåk" />
+            <Button
+                android:id="@+id/btn_house_p1"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+            <Button
+                android:id="@+id/btn_house_p2"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Liten stege -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="2dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="Liten stege" />
+            <Button
+                android:id="@+id/btn_small_p1"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+            <Button
+                android:id="@+id/btn_small_p2"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Stor stege -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="2dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="Stor stege" />
+            <Button
+                android:id="@+id/btn_large_p1"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+            <Button
+                android:id="@+id/btn_large_p2"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Yatzy -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="2dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="YATZY" />
+            <Button
+                android:id="@+id/btn_yatzy_p1"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+            <Button
+                android:id="@+id/btn_yatzy_p2"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Chans -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="2dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="Chans" />
+            <Button
+                android:id="@+id/btn_chance_p1"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+            <Button
+                android:id="@+id/btn_chance_p2"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="-"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Total -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:background="#AAAAAA"
             android:padding="6dp">
-
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="2"
-                android:text="TOTAL"
+                android:text="TOTALT"
                 android:textStyle="bold"
                 android:textSize="16sp" />
-
             <TextView
-                android:id="@+id/grand_total_p1"
+                android:id="@+id/total_p1"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -139,9 +424,8 @@
                 android:gravity="center"
                 android:textStyle="bold"
                 android:textSize="16sp" />
-
             <TextView
-                android:id="@+id/grand_total_p2"
+                android:id="@+id/total_p2"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"

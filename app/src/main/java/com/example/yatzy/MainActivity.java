@@ -1,66 +1,77 @@
 package com.example.yatzy;
 
+// Basic Android imports
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
+// Imports för AlertDialog
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+
+// Imports för edge-to-edge display
+import androidx.activity.EdgeToEdge;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+// Fragment imports
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
+// Data handling imports
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
 
-public class MainActivity extends AppCompatActivity implements ScorecardFragment.OnScoreSelectedListener {
+public class MainActivity extends AppCompatActivity {
 
-    // 5 dice
+    // Tärningar och lås
     private ImageView[] dice;
     private Switch[] locks;
     private int[] diceValues;
 
+    // UI element
     private TextView playerTurnText;
     private TextView rollsText;
-    private int currentPlayer = 1; // 1 or 2
+    private Button rollButton;
+    private Button rulesButton;
+
+    // Spelstatus
+    private int currentPlayer = 1;
     private int rollsRemaining = 3;
     private boolean hasRolled = false;
 
-    private Random rand;
-
-    // Scoring
+    // Poäng
     private int[] player1Scores = new int[13];
     private int[] player2Scores = new int[13];
     private boolean[] player1Used = new boolean[13];
     private boolean[] player2Used = new boolean[13];
 
-    // Dice drawable resources
-    private int[] diceImages = {
-            R.drawable.number1,
-            R.drawable.number2,
-            R.drawable.number3,
-            R.drawable.number4,
-            R.drawable.number5,
-            R.drawable.number6
-    };
-
+    // Fragment
     private ScorecardFragment scorecardFragment;
     private RulesFragment rulesFragment;
     private boolean showingRules = false;
+
+    private Random rand;
+
+    // Tärningsbilder
+    private int[] diceImages = {
+            R.drawable.number1, R.drawable.number2, R.drawable.number3,
+            R.drawable.number4, R.drawable.number5, R.drawable.number6
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -69,7 +80,7 @@ public class MainActivity extends AppCompatActivity implements ScorecardFragment
 
         rand = new Random();
 
-        // Initialize the 5 dice ImageViews
+        // Hitta tärningar
         dice = new ImageView[5];
         dice[0] = findViewById(R.id.die1);
         dice[1] = findViewById(R.id.die2);
@@ -77,7 +88,7 @@ public class MainActivity extends AppCompatActivity implements ScorecardFragment
         dice[3] = findViewById(R.id.die4);
         dice[4] = findViewById(R.id.die5);
 
-        // Initialize the 5 lock switches
+        // Hitta lås
         locks = new Switch[5];
         locks[0] = findViewById(R.id.lock1);
         locks[1] = findViewById(R.id.lock2);
@@ -85,19 +96,26 @@ public class MainActivity extends AppCompatActivity implements ScorecardFragment
         locks[3] = findViewById(R.id.lock4);
         locks[4] = findViewById(R.id.lock5);
 
-        // Initialize dice values array
         diceValues = new int[5];
         for (int i = 0; i < 5; i++) {
             diceValues[i] = 1;
         }
 
-        // Initialize UI
+        // Hitta UI element
         playerTurnText = findViewById(R.id.player_turn_text);
         rollsText = findViewById(R.id.rolls_text);
+        rollButton = findViewById(R.id.roll_button);
+        rulesButton = findViewById(R.id.rules_button);
 
-        // Load scorecard fragment
+        // Sätt upp knappar
+        rollButton.setOnClickListener(v -> onRollClick());
+        rulesButton.setOnClickListener(v -> toggleRules());
+
+        // Skapa fragment
         scorecardFragment = new ScorecardFragment();
         rulesFragment = new RulesFragment();
+
+        // Visa scorecard fragment
         loadFragment(scorecardFragment);
 
         updateUI();
@@ -109,10 +127,9 @@ public class MainActivity extends AppCompatActivity implements ScorecardFragment
         transaction.commit();
     }
 
-    // Roll button click
-    public void OnButtonClick(View view) {
+    private void onRollClick() {
         if (rollsRemaining > 0) {
-            // Roll each die that isn't locked
+            // Rulla varje tärning som inte är låst
             for (int i = 0; i < 5; i++) {
                 if (!locks[i].isChecked()) {
                     diceValues[i] = rand.nextInt(6) + 1;
@@ -122,52 +139,51 @@ public class MainActivity extends AppCompatActivity implements ScorecardFragment
             rollsRemaining--;
             hasRolled = true;
             updateUI();
-            updateScorecardFragment();
+            updateScorecard();
         } else {
-            Toast.makeText(this, "No rolls remaining! Select a category to score.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Inga kast kvar! Välj en kategori.", Toast.LENGTH_SHORT).show();
         }
     }
 
-    // Rules button click
-    public void OnRulesClick(View view) {
+    private void toggleRules() {
         if (showingRules) {
             loadFragment(scorecardFragment);
+            rulesButton.setText("VISA REGLER");
             showingRules = false;
         } else {
             loadFragment(rulesFragment);
+            rulesButton.setText("VISA POÄNG");
             showingRules = true;
         }
     }
 
-    private void updateUI() {
-        playerTurnText.setText("Player " + currentPlayer + "'s Turn");
-        rollsText.setText("Rolls: " + rollsRemaining);
+    public void showScorecard() {
+        loadFragment(scorecardFragment);
+        rulesButton.setText("VISA REGLER");
+        showingRules = false;
     }
 
-    private void updateScorecardFragment() {
-        if (scorecardFragment != null && !showingRules) {
-            scorecardFragment.updateScores(diceValues, hasRolled, currentPlayer,
-                    player1Scores, player2Scores, player1Used, player2Used);
-        }
-    }
-
-    @Override
-    public void onScoreSelected(int category) {
-        if (!hasRolled) {
-            Toast.makeText(this, "You must roll first!", Toast.LENGTH_SHORT).show();
+    public void onScoreClick(int category, int player) {
+        if (player != currentPlayer) {
+            Toast.makeText(this, "Inte din tur!", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        boolean[] usedCategories = (currentPlayer == 1) ? player1Used : player2Used;
+        if (!hasRolled) {
+            Toast.makeText(this, "Du måste kasta först!", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        boolean[] usedCategories = (player == 1) ? player1Used : player2Used;
 
         if (usedCategories[category]) {
-            Toast.makeText(this, "Category already used!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Redan använd!", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        // Calculate and save score
+        // Räkna och spara poäng
         int score = calculateScore(category);
-        if (currentPlayer == 1) {
+        if (player == 1) {
             player1Scores[category] = score;
             player1Used[category] = true;
         } else {
@@ -175,9 +191,9 @@ public class MainActivity extends AppCompatActivity implements ScorecardFragment
             player2Used[category] = true;
         }
 
-        Toast.makeText(this, "Scored " + score + " points!", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Du fick " + score + " poäng!", Toast.LENGTH_SHORT).show();
 
-        // Check if game is over
+        // Kolla om spelet är slut
         if (isGameOver()) {
             endGame();
         } else {
@@ -186,23 +202,20 @@ public class MainActivity extends AppCompatActivity implements ScorecardFragment
     }
 
     private int calculateScore(int category) {
-        int[] sorted = Arrays.copyOf(diceValues, 5);
-        Arrays.sort(sorted);
-
         switch (category) {
-            case 0: return countNumber(1) * 1; // Ones
-            case 1: return countNumber(2) * 2; // Twos
-            case 2: return countNumber(3) * 3; // Threes
-            case 3: return countNumber(4) * 4; // Fours
-            case 4: return countNumber(5) * 5; // Fives
-            case 5: return countNumber(6) * 6; // Sixes
-            case 6: return hasNOfAKind(3) ? sumAllDice() : 0; // Three of a Kind
-            case 7: return hasNOfAKind(4) ? sumAllDice() : 0; // Four of a Kind
-            case 8: return isFullHouse() ? 25 : 0; // Full House
-            case 9: return isSmallStraight() ? 30 : 0; // Small Straight
-            case 10: return isLargeStraight() ? 40 : 0; // Large Straight
-            case 11: return hasNOfAKind(5) ? 50 : 0; // Yatzy
-            case 12: return sumAllDice(); // Chance
+            case 0: return countNumber(1) * 1;
+            case 1: return countNumber(2) * 2;
+            case 2: return countNumber(3) * 3;
+            case 3: return countNumber(4) * 4;
+            case 4: return countNumber(5) * 5;
+            case 5: return countNumber(6) * 6;
+            case 6: return hasNOfAKind(3) ? sumAllDice() : 0;
+            case 7: return hasNOfAKind(4) ? sumAllDice() : 0;
+            case 8: return isFullHouse() ? 25 : 0;
+            case 9: return isSmallStraight() ? 30 : 0;
+            case 10: return isLargeStraight() ? 40 : 0;
+            case 11: return hasNOfAKind(5) ? 50 : 0;
+            case 12: return sumAllDice();
             default: return 0;
         }
     }
@@ -257,18 +270,29 @@ public class MainActivity extends AppCompatActivity implements ScorecardFragment
     }
 
     private void nextTurn() {
-        // Switch player
         currentPlayer = (currentPlayer == 1) ? 2 : 1;
         rollsRemaining = 3;
         hasRolled = false;
 
-        // Reset locks
         for (Switch lock : locks) {
             lock.setChecked(false);
         }
 
         updateUI();
-        updateScorecardFragment();
+        updateScorecard();
+    }
+
+    private void updateUI() {
+        playerTurnText.setText("Spelare " + currentPlayer + "s tur");
+        rollsText.setText("Kast kvar: " + rollsRemaining);
+        rollButton.setEnabled(rollsRemaining > 0);
+    }
+
+    private void updateScorecard() {
+        if (scorecardFragment != null && !showingRules) {
+            scorecardFragment.updateScores(hasRolled ? diceValues : null, currentPlayer,
+                    player1Scores, player2Scores, player1Used, player2Used);
+        }
     }
 
     private boolean isGameOver() {
@@ -281,27 +305,25 @@ public class MainActivity extends AppCompatActivity implements ScorecardFragment
     }
 
     private void endGame() {
-        int player1Total = 0;
-        int player2Total = 0;
-
+        int total1 = 0, total2 = 0;
         for (int i = 0; i < 13; i++) {
-            player1Total += player1Scores[i];
-            player2Total += player2Scores[i];
+            total1 += player1Scores[i];
+            total2 += player2Scores[i];
         }
 
         String winner;
-        if (player1Total > player2Total) {
-            winner = "Player 1 WINS!";
-        } else if (player2Total > player1Total) {
-            winner = "Player 2 WINS!";
+        if (total1 > total2) {
+            winner = "Spelare 1 VINNER!";
+        } else if (total2 > total1) {
+            winner = "Spelare 2 VINNER!";
         } else {
-            winner = "It's a TIE!";
+            winner = "Det blev OAVGJORT!";
         }
 
         new AlertDialog.Builder(this)
-                .setTitle("GAME OVER!")
-                .setMessage(winner + "\n\nPlayer 1: " + player1Total + " points\nPlayer 2: " + player2Total + " points")
-                .setPositiveButton("New Game", (dialog, which) -> newGame())
+                .setTitle("SPELET ÄR SLUT!")
+                .setMessage(winner + "\n\nSpelare 1: " + total1 + " poäng\nSpelare 2: " + total2 + " poäng")
+                .setPositiveButton("Nytt spel", (dialog, which) -> newGame())
                 .setCancelable(false)
                 .show();
     }
@@ -322,7 +344,11 @@ public class MainActivity extends AppCompatActivity implements ScorecardFragment
             locks[i].setChecked(false);
         }
 
+        if (showingRules) {
+            showScorecard();
+        }
+
         updateUI();
-        updateScorecardFragment();
+        updateScorecard();
     }
 }
